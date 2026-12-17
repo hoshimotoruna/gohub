@@ -36,25 +36,21 @@
 
 ## 所有路由
 
+模板不集成短信供应商，也不启用短信验证码接口。保留密码登录和邮箱验证码；需要短信时，请自行接入供应商后再启用相应路由。
+
 | 请求方法  |  API 地址  | 说明  |
 | ------------ | ------------ | ------------ |
-| POST |    /api/v1/auth/login/using-phone | 短信 + 手机号登录 |
 | POST |    /api/v1/auth/login/using-password | 手机号、用户名、邮箱 + 密码 |
 | POST |    /api/v1/auth/login/refresh-token | 刷下 Token |
 | POST |    /api/v1/auth/password-reset/using-email | 邮件密码重置 |
-| POST |    /api/v1/auth/password-reset/using-phone | 短信验证码密码重置 |
-| POST |    /api/v1/auth/signup/using-phone | 使用手机号注册 |
 | POST |    /api/v1/auth/signup/using-email | 使用邮箱注册 |
-| POST |    /api/v1/auth/signup/phone/exist | 手机号是否已注册 |
 | POST |    /api/v1/auth/signup/email/exist | email 是否已支持 |
-| POST |    /api/v1/auth/verify-codes/phone | 发送短信验证码 |
 | POST |    /api/v1/auth/verify-codes/email | 发送邮件验证码 |
 | POST |    /api/v1/auth/verify-codes/captcha | 获取图片验证码 |
 | GET |     /api/v1/user              | 获取当前用户 |
 | GET |     /api/v1/users             | 用户列表 |
 | PUT |     /api/v1/users             | 修改个人资料 |
 | PUT |     /api/v1/users/email       | 修改邮箱 |
-| PUT |     /api/v1/users/phone       | 修改手机号 |
 | PUT |     /api/v1/users/password    | 修改密码 |
 | PUT |     /api/v1/users/avatar      | 上传头像 |
 | GET |     /api/v1/categories        | 分类列表 |
@@ -85,7 +81,6 @@
 - [govalidator](https://github.com/thedevsaddam/govalidator) —— 请求验证器
 - [limiter](https://github.com/ulule/limiter/v3) —— 限流器
 - [email](https://github.com/jordan-wright/email) —— SMTP 邮件发送
-- [aliyun-communicate](https://github.com/KenmyZhang/aliyun-communicate) —— 发送阿里云短信
 - [ansi](https://github.com/mgutz/ansi) —— 终端高亮输出
 - [strcase](https://github.com/iancoleman/strcase) —— 字符串大小写操作
 - [pluralize](https://github.com/gertd/go-pluralize) —— 英文字符单数复数处理
@@ -114,7 +109,7 @@
 - redis —— Redis 数据库操作
 - response —— 响应处理
 - seed —— 数据填充
-- sms —— 发送短信
+- sms —— 短信驱动接口，默认不配置发送服务
 - str —— 字符串处理
 - verifycode —— 数字验证码
 

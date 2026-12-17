@@ -1,10 +1,7 @@
 // Package sms 发送短信
 package sms
 
-import (
-	"gohub/pkg/config"
-	"sync"
-)
+import "sync"
 
 // Message 是短信的结构体
 type Message struct {
@@ -28,14 +25,12 @@ var internalSMS *SMS
 // NewSMS 单例模式获取
 func NewSMS() *SMS {
 	once.Do(func() {
-		internalSMS = &SMS{
-			Driver: &Aliyun{},
-		}
+		internalSMS = &SMS{}
 	})
 
 	return internalSMS
 }
 
 func (sms *SMS) Send(phone string, message Message) bool {
-	return sms.Driver.Send(phone, message, config.GetStringMapString("sms.aliyun"))
+	return sms != nil && sms.Driver != nil && sms.Driver.Send(phone, message, nil)
 }
